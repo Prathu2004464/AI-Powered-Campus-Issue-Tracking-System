@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+/* Enable Tailwind's dark variant */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   CAMPUSTRACK 2.0 — ENTERPRISE DESIGN SYSTEM
+   ========================================= */
+
+:root {
+  color-scheme: light;
+
+  --ct-background: #fafafa;
+  --ct-sidebar: #f4f4f5;
+  --ct-surface: #ffffff;
+  --ct-surface-hover: #f4f4f5;
+  --ct-active: #e8e8ec;
+
+  --ct-border: #e4e4e7;
+  --ct-text: #18181b;
+  --ct-muted: #71717a;
+
+  --ct-primary: #4f46e5;
+  --ct-primary-hover: #4338ca;
+  --ct-primary-text: #ffffff;
+
+  --ct-success: #15803d;
+  --ct-warning: #a16207;
+  --ct-danger: #dc2626;
+  --ct-info: #2563eb;
+
+  --ct-radius: 8px;
+  --ct-navbar-height: 56px;
+  --ct-sidebar-width: 240px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ct-background: #101113;
+  --ct-sidebar: #151618;
+  --ct-surface: #18191c;
+  --ct-surface-hover: #202226;
+  --ct-active: #27292e;
+
+  --ct-border: #2c2e33;
+  --ct-text: #f4f4f5;
+  --ct-muted: #a1a1aa;
+
+  --ct-primary: #6366f1;
+  --ct-primary-hover: #5558e3;
+  --ct-primary-text: #ffffff;
+
+  --ct-success: #4ade80;
+  --ct-warning: #facc15;
+  --ct-danger: #f87171;
+  --ct-info: #60a5fa;
+}
+
+/* Typography */
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--ct-background);
+  color: var(--ct-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Accessible focus */
+
+.ct-shell :focus-visible {
+  outline: 2px solid var(--ct-primary);
+  outline-offset: 3px;
+}
+
+/* Application surfaces */
+
+.ct-shell {
+  min-height: 100vh;
+  background: var(--ct-background);
+  color: var(--ct-text);
+}
+
+.ct-surface {
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius);
+}
+
+.ct-muted {
+  color: var(--ct-muted);
+}
+
+/* Navigation */
+
+.ct-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--ct-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 150ms, color 150ms;
+}
+
+.ct-nav-item:hover {
+  background: var(--ct-surface-hover);
+  color: var(--ct-text);
+}
+
+.ct-nav-item.active {
+  background: var(--ct-active);
+  color: var(--ct-text);
+  font-weight: 600;
+}
+
+/* Icon buttons */
+
+.ct-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ct-muted);
+  transition: background 150ms, color 150ms;
+}
+
+.ct-icon-button:hover {
+  background: var(--ct-surface-hover);
+  color: var(--ct-text);
+}
+
+/* Primary buttons */
+
+.ct-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--ct-primary);
+  color: var(--ct-primary-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 150ms;
+}
+
+.ct-primary-button:hover {
+  background: var(--ct-primary-hover);
+}
+
+/* Form controls */
+
+.ct-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--ct-border);
+  border-radius: 6px;
+  background: var(--ct-surface);
+  color: var(--ct-text);
+  font-size: 13px;
+}
+
+.ct-input::placeholder {
+  color: var(--ct-muted);
+}
+
+.ct-input:focus {
+  border-color: var(--ct-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--ct-primary) 15%, transparent);
+}
+
+/* Fix dark mode dropdown visibility */
+
+.ct-shell select option,
+.ct-shell select optgroup {
+  background-color: var(--ct-surface);
+  color: var(--ct-text);
+}
+
+/* Text selection */
+
+::selection {
+  background: var(--ct-primary);
+  color: #ffffff;
+}
+
+/* Scrollbars */
+
+.ct-shell * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ct-border) transparent;
+}
+
+.ct-shell ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ct-shell ::-webkit-scrollbar-thumb {
+  background: var(--ct-border);
+  border-radius: 4px;
+}
+
+.ct-shell ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-shell *,
+  .ct-shell *::before,
+  .ct-shell *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
